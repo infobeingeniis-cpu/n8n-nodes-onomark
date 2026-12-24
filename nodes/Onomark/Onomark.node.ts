@@ -142,8 +142,8 @@ export class Onomark implements INodeType {
 				name: 'requesterVatNumber',
 				type: 'string',
 				default: '',
-				placeholder: 'B87654321',
-				description: 'Optional. Your own VAT number',
+				description:
+					'Optional. Your own VAT number. It must be a real VAT number: the EU VIES service rejects fictitious requester numbers',
 				displayOptions: { show: { resource: ['validation'], operation: ['validateVat'] } },
 			},
 			// --- validateIban field ---
@@ -214,8 +214,8 @@ export class Onomark implements INodeType {
 				name: 'bundleRequesterVatNumber',
 				type: 'string',
 				default: '',
-				placeholder: 'B87654321',
-				description: 'Optional. Your own VAT number',
+				description:
+					'Optional. Your own VAT number. It must be a real VAT number: the EU VIES service rejects fictitious requester numbers',
 				displayOptions: { show: { resource: ['bundle'], operation: ['bundleSme'] } },
 			},
 			// --- searchTrademarks fields ---
@@ -332,3 +332,4 @@ export class Onomark implements INodeType {
 		return [results];
 	}
 }
+
