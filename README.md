@@ -1,7 +1,10 @@
 # n8n-nodes-onomark
 
 n8n community node for the **ONOMARK API**: trademark answers per query for
-the United States and Canada (verdict, matches and a plain-language risk
+nine registers — the United States and the European Union queried live, and
+Canada, Singapore, Brazil, Chile, Colombia, Peru and Ecuador answered from
+ONOMARK's own register databases, each with its coverage note (verdict,
+matches and a plain-language risk
 explanation), plus European validations — EU VAT with consultation number,
 IBAN structure, email format and mail-server checks, and an SME combined
 check.

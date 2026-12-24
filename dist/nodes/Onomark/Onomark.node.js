@@ -4,7 +4,9 @@ exports.Onomark = void 0;
 const n8n_workflow_1 = require("n8n-workflow");
 const BASE_URL = 'https://nqnqpbusjrsartwjfznu.supabase.co/functions/v1/onomark-gateway';
 /**
- * ONOMARK node: trademark answers for the US & Canada, plus EU VAT, IBAN
+ * ONOMARK node: trademark answers for nine registers (US and EU live;
+ * Canada, Singapore, Brazil, Chile, Colombia, Peru and Ecuador from
+ * ONOMARK's own register databases), plus EU VAT, IBAN
  * and email validation. One operation per API endpoint. Every operation
  * returns the API envelope: { data, credits_charged, balance_after,
  * latency_ms }.
@@ -17,7 +19,7 @@ class Onomark {
         group: ['transform'],
         version: 1,
         subtitle: '={{$parameter["operation"]}}',
-        description: 'Trademark answers for the US & Canada, plus EU VAT, IBAN and email validation',
+        description: 'Trademark answers for nine registers (US and EU live; Canada, Singapore, Brazil, Chile, Colombia, Peru and Ecuador from ONOMARK\u2019s own databases), plus EU VAT, IBAN and email validation',
         defaults: { name: 'ONOMARK' },
         inputs: ['main'],
         outputs: ['main'],
@@ -89,7 +91,7 @@ class Onomark {
                     {
                         name: 'Search Trademarks',
                         value: 'searchTrademarks',
-                        action: 'Search trademarks in the US and Canada',
+                        action: 'Search trademarks in nine registers',
                         description: 'Verdict, matches and risk explanation for a name (100 to 50 credits by monthly volume)',
                     },
                 ],
@@ -219,11 +221,18 @@ class Onomark {
                 name: 'countries',
                 type: 'multiOptions',
                 options: [
+                    { name: 'Brazil', value: 'BR' },
                     { name: 'Canada', value: 'CA' },
+                    { name: 'Chile', value: 'CL' },
+                    { name: 'Colombia', value: 'CO' },
+                    { name: 'Ecuador', value: 'EC' },
+                    { name: 'European Union', value: 'EU' },
+                    { name: 'Peru', value: 'PE' },
+                    { name: 'Singapore', value: 'SG' },
                     { name: 'United States', value: 'US' },
                 ],
                 default: ['US', 'CA'],
-                description: 'Registers to search',
+                description: 'Registers to search (US and EU are queried live; the rest are answered from ONOMARK\u2019s own register databases, each with its coverage note)',
                 displayOptions: { show: { resource: ['trademark'], operation: ['searchTrademarks'] } },
             },
             {
